@@ -1,0 +1,3646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — The Forge Studio</title>
+  <meta name="description" content="Creative Developer · Motion Designer · UI/UX · Graphiste" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis gère le scroll */
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: none;
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:root {
+  /* ── Couleurs ───────────────────────────── */
+  --black-deep:    #050507;
+  --black-soft:    #0D0D12;
+  --black-card:    #111118;
+  --black-border:  #1E1E2A;
+
+  --violet-primary: #7B2FFF;
+  --violet-glow:    #9D4DFF;
+  --violet-light:   #BF7FFF;
+  --violet-dim:     #3D1880;
+  --violet-mist:    rgba(123, 47, 255, 0.12);
+
+  --white:          #F0EDFF;
+  --grey-light:     #C8C5D8;
+  --grey-mid:       #8B88A0;
+  --grey-dark:      #3A3848;
+
+  --gold:           #C9A84C;
+  --gold-dim:       rgba(201, 168, 76, 0.15);
+
+  /* ── Typographies ───────────────────────── */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-heading: 'Syne', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  /* ── Tailles de police ──────────────────── */
+  --size-hero:    clamp(72px, 12vw, 160px);
+  --size-h1:      clamp(48px, 7vw, 96px);
+  --size-h2:      clamp(36px, 5vw, 64px);
+  --size-h3:      clamp(24px, 3vw, 36px);
+  --size-body:    clamp(15px, 1.2vw, 17px);
+  --size-small:   13px;
+  --size-label:   11px;
+
+  /* ── Espacements ────────────────────────── */
+  --space-xs:   8px;
+  --space-sm:   16px;
+  --space-md:   32px;
+  --space-lg:   64px;
+  --space-xl:   96px;
+  --space-2xl:  128px;
+  --space-3xl:  192px;
+
+  /* ── Layout ─────────────────────────────── */
+  --max-width:    1400px;
+  --gutter:       clamp(24px, 5vw, 80px);
+  --radius-sm:    6px;
+  --radius-md:    12px;
+  --radius-lg:    24px;
+  --radius-full:  999px;
+
+  /* ── Transitions ────────────────────────── */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:  cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:     200ms;
+  --dur-mid:      400ms;
+  --dur-slow:     800ms;
+
+  /* ── Z-index ────────────────────────────── */
+  --z-base:    1;
+  --z-section: 10;
+  --z-nav:     100;
+  --z-cursor:  9000;
+  --z-loader:  9999;
+}
+html, body {
+  background-color: var(--black-deep);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.7;
+  cursor: none;
+}
+
+/* ── Container ─────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ── Sections ──────────────────────────────── */
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Typographie globale ───────────────────── */
+.display {
+  font-family: var(--font-display);
+  font-size: var(--size-hero);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.heading-xl {
+  font-family: var(--font-display);
+  font-size: var(--size-h1);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.heading-lg {
+  font-family: var(--font-heading);
+  font-size: var(--size-h2);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.heading-md {
+  font-family: var(--font-heading);
+  font-size: var(--size-h3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--size-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--violet-glow);
+}
+
+.text-grey {
+  color: var(--grey-mid);
+}
+
+/* ── Ligne décorative ──────────────────────── */
+.section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.section-eyebrow::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--violet-glow);
+}
+
+/* ── Gradient text ─────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--violet-light) 0%, var(--violet-primary) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Bouton principal ──────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: none;
+  transition: all var(--dur-mid) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--violet-primary);
+  color: var(--white);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--violet-glow);
+  transform: translateX(-100%);
+  transition: transform var(--dur-mid) var(--ease-out);
+}
+
+.btn-primary:hover::before {
+  transform: translateX(0);
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-outline {
+  border: 1px solid var(--black-border);
+  color: var(--white);
+}
+
+.btn-outline:hover {
+  border-color: var(--violet-glow);
+  color: var(--violet-light);
+}
+
+/* ── Noise texture overlay ─────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 256px;
+  pointer-events: none;
+  z-index: var(--z-loader);
+  opacity: 0.6;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black-deep); }
+::-webkit-scrollbar-thumb { background: var(--violet-dim); border-radius: 2px; }
+
+/* ── Selection ─────────────────────────────── */
+::selection {
+  background: var(--violet-dim);
+  color: var(--violet-light);
+}
+
+/* ── Utility ───────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0);
+  white-space: nowrap; border: 0;
+}
+
+.overflow-clip { overflow: hidden; }
+
+.will-animate {
+  opacity: 0;
+  transform: translateY(40px);
+}
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  mix-blend-mode: normal;
+}
+
+#cursor-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--violet-glow);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s;
+}
+
+#cursor-ring {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid rgba(157, 77, 255, 0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.4s var(--ease-out),
+    height 0.4s var(--ease-out),
+    border-color 0.3s,
+    background-color 0.3s,
+    opacity 0.3s;
+}
+
+/* États du curseur */
+body.cursor-hover #cursor-ring {
+  width: 64px;
+  height: 64px;
+  border-color: var(--violet-light);
+  background: rgba(123, 47, 255, 0.1);
+}
+
+body.cursor-hover #cursor-dot {
+  opacity: 0;
+}
+
+body.cursor-project #cursor-ring {
+  width: 80px;
+  height: 80px;
+  border-color: var(--gold);
+  background: rgba(201, 168, 76, 0.08);
+}
+
+body.cursor-text #cursor-ring {
+  width: 4px;
+  height: 32px;
+  border-radius: 2px;
+  border-color: var(--white);
+}
+
+body.cursor-hidden #cursor-ring,
+body.cursor-hidden #cursor-dot {
+  opacity: 0;
+}
+
+/* Curseur texte à l'intérieur des rings (ex: "VOIR") */
+#cursor-ring::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+body.cursor-project #cursor-ring::after {
+  opacity: 1;
+}
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--black-deep);
+  z-index: var(--z-loader);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+}
+
+.loader-bar {
+  width: 240px;
+  height: 1px;
+  background: var(--black-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.loader-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--violet-glow), var(--violet-light));
+  animation: loaderBar 1.6s var(--ease-in-out) forwards;
+}
+
+@keyframes loaderBar {
+  0%   { left: -100%; }
+  100% { left: 100%; }
+}
+
+.loader-text {
+  display: flex;
+  justify-content: space-between;
+  width: 240px;
+}
+
+.loader-name {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.3em;
+  color: var(--white);
+}
+
+.loader-percent {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--grey-mid);
+  align-self: flex-end;
+}
+
+/* Éclairs d'entrée */
+.loader-lightning {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.loader-lightning span {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 0;
+  background: linear-gradient(180deg, transparent, var(--violet-glow), transparent);
+  animation: lightning 0.8s ease-out forwards;
+  opacity: 0.6;
+}
+
+@keyframes lightning {
+  0%   { height: 0; opacity: 0.8; }
+  60%  { height: 100%; opacity: 0.4; }
+  100% { height: 100%; opacity: 0; }
+}
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 var(--gutter) var(--space-xl);
+  position: relative;
+  background: var(--black-deep);
+}
+
+/* Canvas Three.js */
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Contenu Hero */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: flex-end;
+  gap: var(--space-xl);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-left {}
+
+.hero-eyebrow {
+  margin-bottom: var(--space-md);
+  opacity: 0;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--size-hero);
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+}
+
+.hero-title .line {
+  overflow: hidden;
+  display: block;
+}
+
+.hero-title .line span {
+  display: block;
+  transform: translateY(110%);
+}
+
+/* "THE FORGE" effect: deuxième ligne en violet */
+.hero-title .line:nth-child(2) span {
+  color: var(--violet-glow);
+  -webkit-text-stroke: 0px;
+}
+
+/* Troisième ligne outline */
+.hero-title .line:nth-child(3) span {
+  -webkit-text-stroke: 1px rgba(240, 237, 255, 0.3);
+  color: transparent;
+}
+
+.hero-desc {
+  max-width: 440px;
+  color: var(--grey-mid);
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* Colonne droite : scroll + stats */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  padding-bottom: 8px;
+  opacity: 0;
+}
+
+.hero-stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  text-align: right;
+}
+
+.hero-stat-number {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+}
+
+/* Scroll indicator */
+.hero-scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 64px;
+  background: var(--black-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--violet-glow);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%   { top: -100%; }
+  100% { top: 100%; }
+}
+
+.hero-scroll-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+  writing-mode: vertical-rl;
+}
+
+/* Marquee bas de hero */
+.hero-marquee {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  border-top: 1px solid var(--black-border);
+  overflow: hidden;
+  padding: 12px 0;
+  background: rgba(5, 5, 7, 0.6);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+}
+
+.hero-marquee-track {
+  display: flex;
+  gap: var(--space-xl);
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+.hero-marquee-item {
+  font-family: var(--font-mono);
+  font-size: var(--size-small);
+  letter-spacing: 0.15em;
+  color: var(--grey-dark);
+  flex-shrink: 0;
+}
+
+.hero-marquee-item .dot {
+  color: var(--violet-glow);
+  margin: 0 12px;
+}
+
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+#about {
+  padding: var(--space-3xl) var(--gutter);
+  background: var(--black-deep);
+}
+
+.about-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+/* Colonne gauche */
+.about-left {}
+
+.about-portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  max-width: 420px;
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  filter: grayscale(20%) contrast(1.05);
+}
+
+/* Cadre décoratif */
+.about-portrait::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-lg);
+  z-index: -1;
+}
+
+/* Glow violet en fond */
+.about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 80px rgba(123, 47, 255, 0.15);
+  pointer-events: none;
+}
+
+/* Badge flottant */
+.about-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  backdrop-filter: blur(12px);
+}
+
+.about-badge-number {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--violet-glow);
+  line-height: 1;
+}
+
+.about-badge-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--grey-mid);
+  text-transform: uppercase;
+}
+
+/* Colonne droite */
+.about-right {}
+
+.about-headline {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+
+.about-headline em {
+  font-style: normal;
+  color: var(--violet-glow);
+}
+
+.about-text {
+  color: var(--grey-light);
+  line-height: 1.8;
+  margin-bottom: var(--space-lg);
+}
+
+.about-text + .about-text {
+  color: var(--grey-mid);
+}
+
+/* Stats */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--black-border);
+}
+
+.about-stat {}
+
+.about-stat-value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.about-stat-value .counter-suffix {
+  color: var(--violet-glow);
+}
+
+.about-stat-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+}
+
+/* Parallaxe texte décoratif */
+.about-bg-text {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%) translateX(30%);
+  font-family: var(--font-display);
+  font-size: 200px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(30, 30, 42, 0.5);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  z-index: 0;
+}
+#skills {
+  padding: var(--space-3xl) var(--gutter);
+  background: var(--black-soft);
+}
+
+.skills-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.skills-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-xl);
+}
+
+.skills-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 80px);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.skills-subtitle {
+  max-width: 320px;
+  color: var(--grey-mid);
+  font-size: var(--size-small);
+  text-align: right;
+}
+
+/* Tabs de catégories */
+.skills-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: var(--space-xl);
+  background: var(--black-card);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  width: fit-content;
+}
+
+.skills-tab {
+  padding: 8px 24px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  cursor: none;
+  transition: all var(--dur-mid) var(--ease-out);
+}
+
+.skills-tab.active {
+  background: var(--violet-primary);
+  color: var(--white);
+}
+
+/* Grille de compétences */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.skill-card {
+  background: var(--black-card);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  transition: all var(--dur-mid) var(--ease-out);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--violet-mist);
+  opacity: 0;
+  transition: opacity var(--dur-mid);
+}
+
+.skill-card:hover {
+  border-color: var(--violet-dim);
+  transform: translateY(-4px) !important;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+}
+
+.skill-icon {
+  font-size: 28px;
+  margin-bottom: var(--space-sm);
+  position: relative;
+  z-index: 1;
+}
+
+.skill-name {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.skill-level {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--violet-glow);
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+/* Barre de niveau discrète */
+.skill-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--violet-primary);
+  width: 0;
+  transition: width 1s var(--ease-out);
+}
+
+.skill-card.in-view .skill-bar {
+  width: var(--level, 80%);
+}
+
+/* Glow sur hover card */
+.skill-card:hover .skill-name {
+  color: var(--violet-light);
+}
+#experience {
+  padding: var(--space-3xl) var(--gutter);
+  background: var(--black-deep);
+}
+
+.experience-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: var(--space-2xl);
+}
+
+/* Titre collant */
+.experience-heading {
+  position: sticky;
+  top: var(--space-xl);
+  height: fit-content;
+}
+
+.experience-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 88px);
+  text-transform: uppercase;
+  line-height: 0.88;
+  margin-bottom: var(--space-md);
+}
+
+.experience-title em {
+  display: block;
+  font-style: normal;
+  -webkit-text-stroke: 1px rgba(240, 237, 255, 0.25);
+  color: transparent;
+}
+
+/* Timeline */
+.experience-list {
+  position: relative;
+  padding-left: 32px;
+}
+
+/* Ligne verticale */
+.experience-list::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--black-border);
+}
+
+/* Progression de la ligne au scroll */
+.experience-line-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 0%;
+  background: linear-gradient(180deg, var(--violet-primary), var(--violet-glow));
+  transition: height 0.1s linear;
+}
+
+/* Item d'expérience */
+.exp-item {
+  position: relative;
+  padding-bottom: var(--space-xl);
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.exp-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Nœud sur la timeline */
+.exp-item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -38px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--violet-primary);
+  border-radius: 50%;
+  background: var(--black-deep);
+  transition: all var(--dur-mid) var(--ease-out);
+}
+
+.exp-item.active::before {
+  background: var(--violet-primary);
+  box-shadow: 0 0 16px rgba(123, 47, 255, 0.6);
+}
+
+.exp-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--violet-glow);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.exp-company {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.exp-role {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--grey-mid);
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-sm);
+}
+
+.exp-desc {
+  color: var(--grey-light);
+  line-height: 1.7;
+  font-size: 15px;
+  max-width: 560px;
+}
+
+/* Tags de technologies */
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-sm);
+}
+
+.exp-tag {
+  padding: 4px 12px;
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--grey-mid);
+  text-transform: uppercase;
+  transition: all var(--dur-fast);
+}
+
+.exp-item.active .exp-tag {
+  border-color: var(--violet-dim);
+  color: var(--violet-light);
+}
+#projects {
+  background: var(--black-deep);
+  overflow: hidden;
+}
+
+/* Header de section */
+.projects-header {
+  padding: var(--space-3xl) var(--gutter) var(--space-xl);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.projects-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  text-transform: uppercase;
+  line-height: 0.88;
+}
+
+.projects-title span {
+  display: block;
+  -webkit-text-stroke: 1px rgba(240, 237, 255, 0.2);
+  color: transparent;
+}
+
+.projects-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--grey-mid);
+  letter-spacing: 0.15em;
+}
+
+/* ── Scroll horizontal pinné ── */
+.projects-scroll-wrapper {
+  position: relative;
+}
+
+.projects-track-outer {
+  overflow: hidden;
+}
+
+.projects-track {
+  display: flex;
+  gap: var(--space-md);
+  padding: 0 var(--gutter) var(--space-3xl);
+  width: max-content;
+}
+
+/* Carte projet */
+.project-card {
+  width: 600px;
+  height: 70vh;
+  min-height: 480px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  cursor: none;
+  flex-shrink: 0;
+  border: 1px solid var(--black-border);
+  transition: border-color var(--dur-mid);
+}
+
+.project-card:hover {
+  border-color: rgba(123, 47, 255, 0.3);
+}
+
+/* Image / vidéo de fond */
+.project-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--black-card);
+}
+
+.project-bg img,
+.project-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity var(--dur-slow), transform var(--dur-slow) var(--ease-out);
+}
+
+.project-card:hover .project-bg img,
+.project-card:hover .project-bg video {
+  opacity: 0.4;
+  transform: scale(1.04);
+}
+
+/* Overlay gradient */
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 30%,
+    rgba(5, 5, 7, 0.4) 60%,
+    rgba(5, 5, 7, 0.95) 100%
+  );
+}
+
+/* Contenu de la carte */
+.project-content {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.project-category {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--violet-glow);
+  margin-bottom: 8px;
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  text-transform: uppercase;
+  color: var(--white);
+  line-height: 0.95;
+  margin-bottom: var(--space-sm);
+  transition: color var(--dur-fast);
+}
+
+.project-card:hover .project-name {
+  color: var(--violet-light);
+}
+
+.project-desc {
+  color: var(--grey-mid);
+  font-size: 14px;
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-slow) var(--ease-out), opacity var(--dur-mid);
+  opacity: 0;
+}
+
+.project-card:hover .project-desc {
+  max-height: 80px;
+  opacity: 1;
+}
+
+/* Footer de carte */
+.project-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-sm);
+}
+
+.project-year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--grey-dark);
+}
+
+.project-arrow {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(240, 237, 255, 0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 18px;
+  transition: all var(--dur-mid) var(--ease-out);
+}
+
+.project-card:hover .project-arrow {
+  border-color: var(--violet-glow);
+  background: var(--violet-primary);
+  transform: rotate(45deg);
+}
+
+/* Numéro en fond */
+.project-number {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(240, 237, 255, 0.06);
+  line-height: 1;
+  user-select: none;
+}
+#services {
+  padding: var(--space-3xl) var(--gutter);
+  background: var(--black-soft);
+  position: relative;
+}
+
+/* Mesh gradient animé en fond */
+#services::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(123, 47, 255, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+  animation: serviceGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes serviceGlow {
+  0%   { transform: translateX(-50%) scale(1); opacity: 0.5; }
+  100% { transform: translateX(-50%) scale(1.3); opacity: 1; }
+}
+
+.services-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.services-title {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 96px);
+  text-transform: uppercase;
+  line-height: 0.88;
+  margin-bottom: var(--space-sm);
+}
+
+.services-desc {
+  color: var(--grey-mid);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Grille de services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+/* Carte service glassmorphism */
+.service-card {
+  background: rgba(17, 17, 24, 0.7);
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+  transition: all var(--dur-mid) var(--ease-out);
+  opacity: 0;
+  transform: translateY(40px);
+
+  /* Float animation */
+  animation: cardFloat var(--float-duration, 6s) ease-in-out infinite alternate;
+  animation-delay: var(--float-delay, 0s);
+  animation-play-state: paused;
+}
+
+.service-card.in-view {
+  animation-play-state: running;
+}
+
+@keyframes cardFloat {
+  0%   { transform: translateY(0px); }
+  100% { transform: translateY(-8px); }
+}
+
+.service-card:hover {
+  border-color: var(--violet-dim);
+  background: rgba(17, 17, 24, 0.9);
+}
+
+/* Glow en fond au hover */
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(123, 47, 255, 0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--dur-mid);
+  pointer-events: none;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* Numéro */
+.service-number {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  color: var(--violet-glow);
+  margin-bottom: var(--space-md);
+}
+
+/* Icone tracé SVG */
+.service-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-md);
+  color: var(--violet-light);
+}
+
+.service-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 1.2s var(--ease-out);
+}
+
+.service-card.in-view .service-icon svg {
+  stroke-dashoffset: 0;
+}
+
+.service-name {
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: var(--space-sm);
+  transition: color var(--dur-fast);
+}
+
+.service-card:hover .service-name {
+  color: var(--violet-light);
+}
+
+.service-desc {
+  color: var(--grey-mid);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+
+/* Liste de sous-services */
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-list li {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+  padding-left: 16px;
+  position: relative;
+  transition: color var(--dur-fast);
+}
+
+.service-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--violet-dim);
+}
+
+.service-card:hover .service-list li {
+  color: var(--grey-mid);
+}
+
+/* Grande carte (occupe 2 colonnes) */
+.service-card.wide {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+#contact {
+  padding: var(--space-3xl) var(--gutter);
+  background: var(--black-deep);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Particules en fond */
+#contact-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.contact-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+/* Titre massif */
+.contact-eyebrow {
+  margin-bottom: var(--space-md);
+  display: flex;
+  justify-content: center;
+}
+
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 10vw, 140px);
+  text-transform: uppercase;
+  line-height: 0.88;
+  margin-bottom: var(--space-xl);
+  letter-spacing: 0.01em;
+}
+
+.contact-title .line {
+  display: block;
+  overflow: hidden;
+}
+
+.contact-title .line span {
+  display: block;
+  transform: translateY(110%);
+}
+
+/* Légère vibration sur le titre */
+.contact-title:hover .line span {
+  animation: titleShake 0.4s ease-in-out;
+}
+
+@keyframes titleShake {
+  0%   { transform: translateX(0); }
+  20%  { transform: translateX(-3px); }
+  40%  { transform: translateX(3px); }
+  60%  { transform: translateX(-2px); }
+  80%  { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+
+.contact-email {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2.5vw, 28px);
+  font-weight: 600;
+  color: var(--violet-light);
+  letter-spacing: 0.02em;
+  margin-bottom: var(--space-2xl);
+  position: relative;
+  cursor: none;
+  transition: color var(--dur-fast);
+}
+
+.contact-email::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--violet-glow);
+  transition: width var(--dur-mid) var(--ease-out);
+}
+
+.contact-email:hover {
+  color: var(--white);
+}
+
+.contact-email:hover::after {
+  width: 100%;
+}
+
+/* Réseaux sociaux */
+.contact-socials {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.contact-social {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: none;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.contact-social-icon {
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--black-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--grey-mid);
+  transition: all var(--dur-mid) var(--ease-out);
+}
+
+.contact-social:hover .contact-social-icon {
+  border-color: var(--violet-glow);
+  color: var(--violet-light);
+  background: var(--violet-mist);
+  transform: translateY(-4px);
+}
+
+.contact-social-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-dark);
+}
+
+/* Footer */
+.contact-footer {
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--black-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact-footer-copy {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--grey-dark);
+  letter-spacing: 0.1em;
+}
+
+.contact-footer-copy span {
+  color: var(--violet-glow);
+}
+
+.contact-footer-back {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--grey-mid);
+  letter-spacing: 0.1em;
+  cursor: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  transition: color var(--dur-fast);
+}
+
+.contact-footer-back:hover {
+  color: var(--violet-light);
+}
+
+.contact-footer-back::before {
+  content: '↑';
+  display: inline-block;
+  transition: transform var(--dur-fast);
+}
+
+.contact-footer-back:hover::before {
+  transform: translateY(-3px);
+}
+  </style>
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div id="cursor">
+    <div id="cursor-ring"></div>
+    <div id="cursor-dot"></div>
+  </div>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-bar"></div>
+    <div class="loader-text">
+      <span class="loader-name">THE FORGE</span>
+      <span class="loader-percent">0%</span>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">TF<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#about" data-magnetic>À propos</a></li>
+      <li><a href="#skills" data-magnetic>Compétences</a></li>
+      <li><a href="#experience" data-magnetic>Expérience</a></li>
+      <li><a href="#projects" data-magnetic>Projets</a></li>
+      <li><a href="#contact" data-magnetic>Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta" data-magnetic>Travailler ensemble</a>
+  </nav>
+
+  <main>
+    <section id="hero"></section>
+    <section id="about"></section>
+    <section id="skills"></section>
+    <section id="experience"></section>
+    <section id="projects"></section>
+    <section id="services"></section>
+    <section id="contact"></section>
+  </main>
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+/* ═══════ UTILS ═══════ */
+/**
+ * lenis.js
+ * Smooth scroll via requestAnimationFrame.
+ * Lenis n'est pas sur CDN compatible, on l'émule avec
+ * une interpolation lerp native + ScrollTrigger sync.
+ */
+
+class SmoothScroll {
+  constructor() {
+    this.current = 0;
+    this.target  = 0;
+    this.ease    = 0.1;
+    this.raf     = null;
+    this.locked  = false;
+
+    this._bindEvents();
+    this._tick();
+  }
+
+  _bindEvents() {
+    window.addEventListener('wheel', (e) => {
+      if (this.locked) return;
+      this.target += e.deltaY;
+      this.target  = Math.max(0, Math.min(this.target, this._maxScroll()));
+    }, { passive: true });
+  }
+
+  _maxScroll() {
+    return document.body.scrollHeight - window.innerHeight;
+  }
+
+  _tick() {
+    this.current = this._lerp(this.current, this.target, this.ease);
+
+    const diff = Math.abs(this.target - this.current);
+    if (diff < 0.1) this.current = this.target;
+
+    window.scrollTo(0, this.current);
+    ScrollTrigger.update();
+
+    this.raf = requestAnimationFrame(() => this._tick());
+  }
+
+  _lerp(start, end, t) {
+    return start * (1 - t) + end * t;
+  }
+
+  lock()   { this.locked = true; }
+  unlock() { this.locked = false; }
+
+  scrollTo(target, duration = 1000) {
+    const start = this.current;
+    const distance = target - start;
+    const startTime = performance.now();
+
+    const ease = (t) => t < 0.5
+      ? 4 * t * t * t
+      : (t - 1) * (2 * t - 2) * (2 * t - 2) + 1;
+
+    const animate = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      this.target  = start + distance * ease(progress);
+      this.current = this.target;
+      window.scrollTo(0, this.current);
+      if (progress < 1) requestAnimationFrame(animate);
+    };
+
+    requestAnimationFrame(animate);
+  }
+
+  destroy() {
+    cancelAnimationFrame(this.raf);
+  }
+}
+
+window.SmoothScroll = SmoothScroll;
+/**
+ * cursor.js
+ * Curseur personnalisé avec anneau violet,
+ * états : default / hover / project / text / hidden
+ */
+
+class Cursor {
+  constructor() {
+    this.ring = document.getElementById('cursor-ring');
+    this.dot  = document.getElementById('cursor-dot');
+
+    this.mouse  = { x: 0, y: 0 };
+    this.ring_pos = { x: 0, y: 0 };
+    this.dot_pos  = { x: 0, y: 0 };
+
+    this.ringLag = 0.12;
+    this.dotLag  = 0.30;
+
+    this._bindEvents();
+    this._tick();
+  }
+
+  _bindEvents() {
+    document.addEventListener('mousemove', (e) => {
+      this.mouse.x = e.clientX;
+      this.mouse.y = e.clientY;
+    });
+
+    document.addEventListener('mouseleave', () => this._setState('hidden'));
+    document.addEventListener('mouseenter', () => this._setState('default'));
+
+    /* Éléments interactifs → hover */
+    document.querySelectorAll('a, button, [data-magnetic], .nav-cta').forEach(el => {
+      el.addEventListener('mouseenter', () => this._setState('hover'));
+      el.addEventListener('mouseleave', () => this._setState('default'));
+    });
+
+    /* Cartes projets → project */
+    document.querySelectorAll('.project-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        this._setState('project');
+        this.ring.setAttribute('data-label', 'VOIR');
+      });
+      el.addEventListener('mouseleave', () => {
+        this._setState('default');
+        this.ring.removeAttribute('data-label');
+      });
+    });
+
+    /* Inputs texte */
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('mouseenter', () => this._setState('text'));
+      el.addEventListener('mouseleave', () => this._setState('default'));
+    });
+  }
+
+  _setState(state) {
+    document.body.classList.remove(
+      'cursor-hover', 'cursor-project', 'cursor-text', 'cursor-hidden'
+    );
+    if (state !== 'default') {
+      document.body.classList.add('cursor-' + state);
+    }
+  }
+
+  _lerp(a, b, t) { return a + (b - a) * t; }
+
+  _tick() {
+    this.ring_pos.x = this._lerp(this.ring_pos.x, this.mouse.x, this.ringLag);
+    this.ring_pos.y = this._lerp(this.ring_pos.y, this.mouse.y, this.ringLag);
+
+    this.dot_pos.x = this._lerp(this.dot_pos.x, this.mouse.x, this.dotLag);
+    this.dot_pos.y = this._lerp(this.dot_pos.y, this.mouse.y, this.dotLag);
+
+    if (this.ring) {
+      this.ring.style.transform =
+        `translate(${this.ring_pos.x}px, ${this.ring_pos.y}px) translate(-50%, -50%)`;
+    }
+    if (this.dot) {
+      this.dot.style.transform =
+        `translate(${this.dot_pos.x}px, ${this.dot_pos.y}px) translate(-50%, -50%)`;
+    }
+
+    requestAnimationFrame(() => this._tick());
+  }
+
+  /* Rafraîchit les listeners après injection DOM */
+  refresh() {
+    this._bindEvents();
+  }
+}
+
+window.AppCursor = Cursor;
+/**
+ * magnetic.js
+ * Applique un effet magnétique sur [data-magnetic].
+ * L'élément attire le curseur dans un rayon de 80px.
+ */
+
+function initMagnetic() {
+  const els = document.querySelectorAll('[data-magnetic]');
+
+  els.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+      const rect   = el.getBoundingClientRect();
+      const cx     = rect.left + rect.width  / 2;
+      const cy     = rect.top  + rect.height / 2;
+      const dx     = e.clientX - cx;
+      const dy     = e.clientY - cy;
+      const strength = el.dataset.magneticStrength
+        ? parseFloat(el.dataset.magneticStrength)
+        : 0.35;
+
+      gsap.to(el, {
+        x: dx * strength,
+        y: dy * strength,
+        duration: 0.4,
+        ease: 'power2.out'
+      });
+    });
+
+    el.addEventListener('mouseleave', () => {
+      gsap.to(el, {
+        x: 0,
+        y: 0,
+        duration: 0.6,
+        ease: 'elastic.out(1, 0.4)'
+      });
+    });
+  });
+}
+
+window.initMagnetic = initMagnetic;
+/**
+ * splittext.js
+ * Divise un texte en chars / words / lines pour les animations GSAP.
+ * Version légère sans dépendance au plugin payant SplitText.
+ */
+
+function splitText(el, type = 'chars') {
+  const text = el.textContent.trim();
+  el.innerHTML = '';
+  el.setAttribute('aria-label', text);
+
+  if (type === 'chars') {
+    return text.split('').map(char => {
+      const span = document.createElement('span');
+      span.textContent = char === ' ' ? '\u00A0' : char;
+      span.style.display = 'inline-block';
+      span.setAttribute('aria-hidden', 'true');
+      el.appendChild(span);
+      return span;
+    });
+  }
+
+  if (type === 'words') {
+    return text.split(' ').map((word, i, arr) => {
+      const span = document.createElement('span');
+      span.textContent = word + (i < arr.length - 1 ? ' ' : '');
+      span.style.display = 'inline-block';
+      span.setAttribute('aria-hidden', 'true');
+      el.appendChild(span);
+      return span;
+    });
+  }
+
+  if (type === 'lines') {
+    return text.split('\n').map(line => {
+      const wrap = document.createElement('span');
+      wrap.style.display = 'block';
+      wrap.style.overflow = 'hidden';
+      const inner = document.createElement('span');
+      inner.textContent = line;
+      inner.style.display = 'block';
+      inner.setAttribute('aria-hidden', 'true');
+      wrap.appendChild(inner);
+      el.appendChild(wrap);
+      return inner;
+    });
+  }
+
+  return [];
+}
+
+window.splitText = splitText;
+/**
+ * noise.js
+ * Génère un canvas de grain animé superposé à la page.
+ * Léger, GPU-friendly, donne une texture cinéma.
+ */
+
+function initNoise() {
+  const canvas = document.createElement('canvas');
+  const ctx    = canvas.getContext('2d');
+
+  canvas.width  = 256;
+  canvas.height = 256;
+
+  Object.assign(canvas.style, {
+    position: 'fixed',
+    top: '0',
+    left: '0',
+    width: '100vw',
+    height: '100vh',
+    pointerEvents: 'none',
+    zIndex: '8998',
+    opacity: '0.035',
+    mixBlendMode: 'overlay',
+  });
+
+  document.body.appendChild(canvas);
+
+  function draw() {
+    const imageData = ctx.createImageData(256, 256);
+    const data = imageData.data;
+
+    for (let i = 0; i < data.length; i += 4) {
+      const v = Math.random() * 255 | 0;
+      data[i]     = v;
+      data[i + 1] = v;
+      data[i + 2] = v;
+      data[i + 3] = 255;
+    }
+
+    ctx.putImageData(imageData, 0, 0);
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+window.initNoise = initNoise;
+/* ═══════ SECTIONS ═══════ */
+/**
+ * hero.js
+ * — Injection du HTML du Hero
+ * — Canvas Three.js (particules flottantes + orbe)
+ * — Animation d'entrée GSAP
+ *
+ * Pour modifier UNIQUEMENT le Hero : édite ce fichier.
+ */
+
+/* ══════════════════════════════════════════
+   1. HTML
+══════════════════════════════════════════ */
+function buildHeroHTML() {
+  const section = document.getElementById('hero');
+  section.innerHTML = `
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow section-eyebrow">
+          <span class="label">Creative Developer</span>
+        </div>
+
+        <h1 class="hero-title" aria-label="The Forge Studio">
+          <span class="line"><span>THE</span></span>
+          <span class="line"><span>FORGE</span></span>
+          <span class="line"><span>STUDIO</span></span>
+        </h1>
+
+        <p class="hero-desc">
+          Je crée des expériences digitales immersives — là où le design,
+          le mouvement et la technologie convergent pour raconter une histoire.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#projects" class="btn btn-primary" data-magnetic>
+            <span>Voir mes projets</span>
+            <span>→</span>
+          </a>
+          <a href="#contact" class="btn btn-outline" data-magnetic>
+            <span>Me contacter</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-number">5+</div>
+            <div class="hero-stat-label">Années d'XP</div>
+          </div>
+          <div>
+            <div class="hero-stat-number">40+</div>
+            <div class="hero-stat-label">Projets livrés</div>
+          </div>
+        </div>
+        <div class="hero-scroll">
+          <div class="hero-scroll-line"></div>
+          <span class="hero-scroll-label">Scroll</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-marquee">
+      <div class="hero-marquee-track">
+        ${Array(6).fill(
+          `<span class="hero-marquee-item">Creative Developer<span class="dot">·</span></span>
+           <span class="hero-marquee-item">Motion Designer<span class="dot">·</span></span>
+           <span class="hero-marquee-item">UI/UX Designer<span class="dot">·</span></span>
+           <span class="hero-marquee-item">Graphiste<span class="dot">·</span></span>`
+        ).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   2. Three.js — Particules + Orbe
+══════════════════════════════════════════ */
+function initHeroCanvas() {
+  const canvas   = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.z = 8;
+
+  /* ── Orbe central ── */
+  const orbGeo = new THREE.IcosahedronGeometry(1.8, 4);
+  const orbMat = new THREE.MeshPhongMaterial({
+    color:       0x7B2FFF,
+    emissive:    0x3D1880,
+    specular:    0xBF7FFF,
+    shininess:   80,
+    wireframe:   true,
+    transparent: true,
+    opacity:     0.18,
+  });
+  const orb = new THREE.Mesh(orbGeo, orbMat);
+  orb.position.set(3.5, 0, -2);
+  scene.add(orb);
+
+  /* ── Lumières ── */
+  const ambientLight = new THREE.AmbientLight(0x0D0D12, 1);
+  scene.add(ambientLight);
+
+  const pointLight1 = new THREE.PointLight(0x7B2FFF, 4, 20);
+  pointLight1.position.set(2, 3, 4);
+  scene.add(pointLight1);
+
+  const pointLight2 = new THREE.PointLight(0xBF7FFF, 2, 15);
+  pointLight2.position.set(-4, -2, 2);
+  scene.add(pointLight2);
+
+  /* ── Particules ── */
+  const COUNT = 600;
+  const positions = new Float32Array(COUNT * 3);
+
+  for (let i = 0; i < COUNT; i++) {
+    positions[i * 3]     = (Math.random() - 0.5) * 24;
+    positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+    positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+  }
+
+  const partGeo = new THREE.BufferGeometry();
+  partGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const partMat = new THREE.PointsMaterial({
+    color:       0x9D4DFF,
+    size:        0.04,
+    transparent: true,
+    opacity:     0.6,
+    sizeAttenuation: true,
+  });
+
+  const particles = new THREE.Points(partGeo, partMat);
+  scene.add(particles);
+
+  /* ── Mouse parallax ── */
+  const mouse = { x: 0, y: 0 };
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = (e.clientX / window.innerWidth  - 0.5) * 2;
+    mouse.y = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  /* ── Resize ── */
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  /* ── Animation loop ── */
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.005;
+
+    orb.rotation.x += 0.003;
+    orb.rotation.y += 0.005;
+
+    /* Respiration de l'orbe */
+    const scale = 1 + Math.sin(t * 0.8) * 0.04;
+    orb.scale.set(scale, scale, scale);
+
+    /* Parallax caméra */
+    camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.04;
+    camera.position.y += (-mouse.y * 0.3 - camera.position.y) * 0.04;
+    camera.lookAt(scene.position);
+
+    /* Rotation lente des particules */
+    particles.rotation.y = t * 0.05;
+    particles.rotation.x = t * 0.02;
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+}
+
+/* ══════════════════════════════════════════
+   3. Animation GSAP d'entrée
+   Appelée par loader.js quand le loader se ferme
+══════════════════════════════════════════ */
+function animateHeroIn() {
+  const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+  tl
+    /* Lignes du titre : slide up */
+    .to('#hero .hero-title .line span', {
+      y: 0,
+      duration: 1,
+      stagger: 0.12,
+    })
+    /* Eyebrow */
+    .to('#hero .hero-eyebrow', {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+    }, '-=0.4')
+    /* Description */
+    .to('#hero .hero-desc', {
+      opacity: 1,
+      y: 0,
+      duration: 0.6,
+    }, '-=0.4')
+    /* CTA */
+    .to('#hero .hero-cta-group', {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+    }, '-=0.3')
+    /* Colonne droite */
+    .to('#hero .hero-right', {
+      opacity: 1,
+      duration: 0.8,
+    }, '-=0.5')
+    /* Marquee */
+    .to('#hero .hero-marquee', {
+      opacity: 1,
+      duration: 0.6,
+    }, '-=0.3');
+
+  /* Parallax scroll sur le titre */
+  gsap.to('#hero .hero-title', {
+    yPercent: -20,
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#hero',
+      start: 'top top',
+      end: 'bottom top',
+      scrub: true,
+    },
+  });
+}
+
+window.buildHeroHTML   = buildHeroHTML;
+window.initHeroCanvas  = initHeroCanvas;
+window.animateHeroIn   = animateHeroIn;
+/**
+ * about.js
+ * — Injection du HTML À propos
+ * — Compteurs animés
+ * — Révélations au scroll
+ *
+ * Pour modifier UNIQUEMENT À propos : édite ce fichier.
+ */
+
+/* ══════════════════════════════════════════
+   1. HTML
+══════════════════════════════════════════ */
+function buildAboutHTML() {
+  const section = document.getElementById('about');
+  section.innerHTML = `
+    <div class="about-bg-text" aria-hidden="true">IDENTITY</div>
+
+    <div class="container">
+      <div class="about-inner">
+
+        <!-- Portrait -->
+        <div class="about-left will-animate">
+          <div class="about-portrait">
+            <!-- Remplace src par ta vraie photo -->
+            <div class="about-portrait-img" style="
+              background: linear-gradient(135deg, #111118 0%, #1E1E2A 50%, #3D1880 100%);
+              border-radius: 12px;
+              width: 100%; height: 100%;
+              display: flex; align-items: center; justify-content: center;
+              font-family: var(--font-display);
+              font-size: 80px;
+              color: rgba(123,47,255,0.3);
+            ">TF</div>
+
+            <div class="about-badge">
+              <div class="about-badge-number">5+</div>
+              <div class="about-badge-text">Ans d'expérience</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texte -->
+        <div class="about-right">
+          <div class="section-eyebrow will-animate">
+            <span class="label">À propos</span>
+          </div>
+
+          <h2 class="about-headline will-animate">
+            Forgé par<br/>
+            <em>la passion</em><br/>
+            du digital
+          </h2>
+
+          <p class="about-text will-animate">
+            Je suis un Creative Developer passionné par la convergence entre
+            design et technologie. Mon terrain de jeu : transformer des idées
+            en expériences digitales qui marquent les esprits.
+          </p>
+
+          <p class="about-text will-animate">
+            Inspiré par la discipline de la boxe et l'énergie des super-héros,
+            j'aborde chaque projet comme un combat — avec stratégie, puissance
+            et une finition millimétrée.
+          </p>
+
+          <div class="about-stats">
+            <div class="about-stat will-animate">
+              <div class="about-stat-value">
+                <span class="counter" data-target="5">0</span>
+                <span class="counter-suffix">+</span>
+              </div>
+              <div class="about-stat-label">Années</div>
+            </div>
+            <div class="about-stat will-animate">
+              <div class="about-stat-value">
+                <span class="counter" data-target="40">0</span>
+                <span class="counter-suffix">+</span>
+              </div>
+              <div class="about-stat-label">Projets</div>
+            </div>
+            <div class="about-stat will-animate">
+              <div class="about-stat-value">
+                <span class="counter" data-target="12">0</span>
+                <span class="counter-suffix">+</span>
+              </div>
+              <div class="about-stat-label">Clients</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   2. Animations scroll
+══════════════════════════════════════════ */
+function initAboutAnimations() {
+  /* Révélations génériques */
+  gsap.utils.toArray('#about .will-animate').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      delay: i * 0.08,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+      },
+    });
+  });
+
+  /* Compteurs animés */
+  document.querySelectorAll('#about .counter').forEach(el => {
+    const target = parseInt(el.dataset.target);
+
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.to({ val: 0 }, {
+          val: target,
+          duration: 1.6,
+          ease: 'power2.out',
+          onUpdate: function() {
+            el.textContent = Math.round(this.targets()[0].val);
+          },
+        });
+      },
+    });
+  });
+
+  /* Parallax du texte de fond */
+  gsap.to('#about .about-bg-text', {
+    x: '-15%',
+    ease: 'none',
+    scrollTrigger: {
+      trigger: '#about',
+      start: 'top bottom',
+      end: 'bottom top',
+      scrub: 1.5,
+    },
+  });
+}
+
+window.buildAboutHTML       = buildAboutHTML;
+window.initAboutAnimations  = initAboutAnimations;
+/**
+ * skills.js
+ * — Injection du HTML Compétences
+ * — Tabs de catégories
+ * — Animation des cards au scroll
+ *
+ * Pour modifier UNIQUEMENT les Compétences : édite ce fichier.
+ * Pour ajouter une compétence : ajoute un objet dans SKILLS_DATA.
+ */
+
+/* ══════════════════════════════════════════
+   DONNÉES — modifie ici tes skills
+══════════════════════════════════════════ */
+const SKILLS_DATA = {
+  dev: [
+    { name: 'Next.js',     icon: '⚡', level: '95%', label: 'Expert' },
+    { name: 'React',       icon: '⚛️',  level: '95%', label: 'Expert' },
+    { name: 'TypeScript',  icon: '🔷', level: '88%', label: 'Avancé' },
+    { name: 'Node.js',     icon: '🟢', level: '80%', label: 'Avancé' },
+    { name: 'Three.js',    icon: '🌐', level: '75%', label: 'Intermédiaire' },
+    { name: 'GSAP',        icon: '🎬', level: '90%', label: 'Expert' },
+  ],
+  design: [
+    { name: 'Figma',       icon: '🎨', level: '92%', label: 'Expert' },
+    { name: 'Illustrator', icon: '✏️',  level: '85%', label: 'Avancé' },
+    { name: 'Photoshop',   icon: '🖼️', level: '80%', label: 'Avancé' },
+    { name: 'After Effects', icon: '🎞️', level: '78%', label: 'Avancé' },
+    { name: 'Blender',     icon: '🧊', level: '60%', label: 'Intermédiaire' },
+  ],
+  motion: [
+    { name: 'Framer Motion', icon: '🌊', level: '88%', label: 'Avancé' },
+    { name: 'Lottie',      icon: '💫', level: '82%', label: 'Avancé' },
+    { name: 'Rive',        icon: '🔄', level: '70%', label: 'Intermédiaire' },
+    { name: 'CSS Animation', icon: '🎭', level: '95%', label: 'Expert' },
+  ],
+  tools: [
+    { name: 'Git',         icon: '🔧', level: '90%', label: 'Expert' },
+    { name: 'Tailwind CSS', icon: '💨', level: '95%', label: 'Expert' },
+    { name: 'Docker',      icon: '🐳', level: '65%', label: 'Intermédiaire' },
+    { name: 'Vercel',      icon: '▲',  level: '92%', label: 'Expert' },
+  ],
+};
+
+const TAB_LABELS = {
+  dev:    'Développement',
+  design: 'Design',
+  motion: 'Motion',
+  tools:  'Outils',
+};
+
+/* ══════════════════════════════════════════
+   1. Génération des cards
+══════════════════════════════════════════ */
+function renderSkillCards(category) {
+  return SKILLS_DATA[category].map(skill => `
+    <div class="skill-card" style="--level: ${skill.level}">
+      <div class="skill-icon">${skill.icon}</div>
+      <div class="skill-name">${skill.name}</div>
+      <div class="skill-level">${skill.label}</div>
+      <div class="skill-bar"></div>
+    </div>
+  `).join('');
+}
+
+/* ══════════════════════════════════════════
+   2. HTML
+══════════════════════════════════════════ */
+function buildSkillsHTML() {
+  const section = document.getElementById('skills');
+  section.innerHTML = `
+    <div class="container">
+      <div class="skills-inner">
+
+        <div class="skills-header">
+          <div>
+            <div class="section-eyebrow will-animate">
+              <span class="label">Compétences</span>
+            </div>
+            <h2 class="skills-title will-animate">Mon<br/>Arsenal</h2>
+          </div>
+          <p class="skills-subtitle will-animate">
+            Des outils forgés au fil des batailles.<br/>
+            Chaque compétence, une arme.
+          </p>
+        </div>
+
+        <div class="skills-tabs">
+          ${Object.keys(SKILLS_DATA).map((key, i) => `
+            <button class="skills-tab ${i === 0 ? 'active' : ''}" data-tab="${key}">
+              ${TAB_LABELS[key]}
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          ${renderSkillCards('dev')}
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   3. Animations & interactions
+══════════════════════════════════════════ */
+function initSkillsAnimations() {
+  /* Révélations header */
+  gsap.utils.toArray('#skills .will-animate').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.7, delay: i * 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+    });
+  });
+
+  /* Fonction d'animation des cards */
+  function animateCards() {
+    const cards = document.querySelectorAll('#skills-grid .skill-card');
+
+    /* Reset */
+    gsap.set(cards, { opacity: 0, y: 30 });
+
+    /* Apparition en stagger */
+    gsap.to(cards, {
+      opacity: 1,
+      y: 0,
+      duration: 0.5,
+      stagger: 0.06,
+      ease: 'power3.out',
+      onComplete: () => {
+        cards.forEach(card => card.classList.add('in-view'));
+      },
+    });
+  }
+
+  /* Observer pour déclencher au scroll */
+  const grid = document.getElementById('skills-grid');
+  const observer = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      animateCards();
+      observer.disconnect();
+    }
+  }, { threshold: 0.2 });
+  observer.observe(grid);
+
+  /* Tabs */
+  document.querySelectorAll('.skills-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.skills-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const category = tab.dataset.tab;
+      grid.innerHTML = renderSkillCards(category);
+
+      /* Ré-init magnetic sur les nouvelles cards + animation */
+      animateCards();
+    });
+  });
+}
+
+window.buildSkillsHTML       = buildSkillsHTML;
+window.initSkillsAnimations  = initSkillsAnimations;
+/**
+ * experience.js
+ * — Injection du HTML Expérience
+ * — Timeline animée au scroll
+ *
+ * Pour modifier UNIQUEMENT l'Expérience : édite ce fichier.
+ * Pour ajouter un poste : ajoute un objet dans EXPERIENCE_DATA.
+ */
+
+/* ══════════════════════════════════════════
+   DONNÉES — modifie ici ton parcours
+══════════════════════════════════════════ */
+const EXPERIENCE_DATA = [
+  {
+    date:    '2023 — Présent',
+    company: 'Freelance',
+    role:    'Creative Developer & Motion Designer',
+    desc:    'Conception et développement de portfolios, sites premium et interfaces animées pour des clients internationaux. Spécialisation en webdesign immersif et motion design.',
+    tags:    ['Next.js', 'GSAP', 'Three.js', 'Figma', 'Framer Motion'],
+  },
+  {
+    date:    '2021 — 2023',
+    company: 'Studio Nexus',
+    role:    'Lead Frontend Developer',
+    desc:    'Direction technique de l\'équipe frontend. Architecture des interfaces React, implémentation des animations et optimisation des performances sur des projets e-commerce haut de gamme.',
+    tags:    ['React', 'TypeScript', 'GSAP', 'Node.js', 'Tailwind'],
+  },
+  {
+    date:    '2019 — 2021',
+    company: 'Agence Pixel Lab',
+    role:    'Développeur & Designer UI',
+    desc:    'Intégration et design d\'interfaces web responsive. Collaboration directe avec les équipes créatives pour transformer les maquettes en expériences vivantes.',
+    tags:    ['HTML/CSS', 'JavaScript', 'Photoshop', 'Figma'],
+  },
+  {
+    date:    '2018 — 2019',
+    company: 'Formation & Projets Perso',
+    role:    'Self-made Developer',
+    desc:    'Apprentissage autodidacte intensif. Premiers projets freelance, création de ma marque personnelle et construction d\'un réseau créatif solide.',
+    tags:    ['HTML', 'CSS', 'JavaScript', 'Illustrator'],
+  },
+];
+
+/* ══════════════════════════════════════════
+   1. HTML
+══════════════════════════════════════════ */
+function buildExperienceHTML() {
+  const section = document.getElementById('experience');
+  section.innerHTML = `
+    <div class="container">
+      <div class="experience-inner">
+
+        <!-- Titre sticky -->
+        <div class="experience-heading">
+          <div class="section-eyebrow will-animate">
+            <span class="label">Expérience</span>
+          </div>
+          <h2 class="experience-title will-animate">
+            Le<br/>
+            Par<br/>
+            <em>cours</em>
+          </h2>
+        </div>
+
+        <!-- Timeline -->
+        <div class="experience-list" id="exp-list">
+          <div class="experience-line-progress" id="exp-line"></div>
+
+          ${EXPERIENCE_DATA.map((item, i) => `
+            <div class="exp-item" data-index="${i}">
+              <div class="exp-date">${item.date}</div>
+              <div class="exp-company">${item.company}</div>
+              <div class="exp-role">${item.role}</div>
+              <p class="exp-desc">${item.desc}</p>
+              <div class="exp-tags">
+                ${item.tags.map(t => `<span class="exp-tag">${t}</span>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   2. Animations
+══════════════════════════════════════════ */
+function initExperienceAnimations() {
+  /* Headers sticky */
+  gsap.utils.toArray('#experience .will-animate').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.7, delay: i * 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+    });
+  });
+
+  /* Items de la timeline */
+  document.querySelectorAll('.exp-item').forEach((item) => {
+    gsap.to(item, {
+      opacity: 1,
+      x: 0,
+      duration: 0.7,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: item,
+        start: 'top 82%',
+        toggleActions: 'play none none none',
+        onEnter: () => item.classList.add('active'),
+        onLeaveBack: () => item.classList.remove('active'),
+      },
+    });
+  });
+
+  /* Progression de la ligne */
+  const list = document.getElementById('exp-list');
+  const line = document.getElementById('exp-line');
+
+  if (list && line) {
+    ScrollTrigger.create({
+      trigger: list,
+      start: 'top 80%',
+      end: 'bottom 20%',
+      scrub: 0.5,
+      onUpdate: (self) => {
+        line.style.height = (self.progress * 100) + '%';
+      },
+    });
+  }
+}
+
+window.buildExperienceHTML       = buildExperienceHTML;
+window.initExperienceAnimations  = initExperienceAnimations;
+/**
+ * projects.js
+ * — Injection du HTML Projets
+ * — Scroll horizontal pinné
+ * — Effets cinématiques au hover
+ *
+ * Pour modifier UNIQUEMENT les Projets : édite ce fichier.
+ * Pour ajouter un projet : ajoute un objet dans PROJECTS_DATA.
+ */
+
+/* ══════════════════════════════════════════
+   DONNÉES — modifie ici tes projets
+══════════════════════════════════════════ */
+const PROJECTS_DATA = [
+  {
+    name:     'NEXUS',
+    category: 'Expérience Interactive',
+    desc:     'Environnement 3D immersif avec navigation WebGL et particules réactives.',
+    year:     '2024',
+    color:    '#7B2FFF',
+    bg:       'linear-gradient(135deg, #0D0D12 0%, #1E0A3C 50%, #3D1880 100%)',
+    link:     '#',
+  },
+  {
+    name:     'PHANTOM',
+    category: 'Portfolio Client',
+    desc:     'Portfolio cinématique pour un réalisateur avec transitions de scènes filmiques.',
+    year:     '2024',
+    color:    '#C9A84C',
+    bg:       'linear-gradient(135deg, #0D0D12 0%, #1C1508 50%, #3D2E0A 100%)',
+    link:     '#',
+  },
+  {
+    name:     'ARÈNE',
+    category: 'Application Web',
+    desc:     'Plateforme compétitive e-sport avec dashboard temps réel et animations de combat.',
+    year:     '2023',
+    color:    '#9D4DFF',
+    bg:       'linear-gradient(135deg, #050507 0%, #12091F 50%, #2A1060 100%)',
+    link:     '#',
+  },
+  {
+    name:     'LUMINA',
+    category: 'UI/UX Design',
+    desc:     'Système de design glassmorphisme pour une fintech premium avec micro-interactions.',
+    year:     '2023',
+    color:    '#BF7FFF',
+    bg:       'linear-gradient(135deg, #080810 0%, #0F0F1E 50%, #1A1A3A 100%)',
+    link:     '#',
+  },
+  {
+    name:     'FORGE',
+    category: 'Identité Visuelle',
+    desc:     'Branding complet et motion design pour une marque de sport premium.',
+    year:     '2022',
+    color:    '#7B2FFF',
+    bg:       'linear-gradient(135deg, #0A0A0A 0%, #1A0A1A 50%, #2D0D2D 100%)',
+    link:     '#',
+  },
+];
+
+/* ══════════════════════════════════════════
+   1. HTML
+══════════════════════════════════════════ */
+function buildProjectsHTML() {
+  const section = document.getElementById('projects');
+  section.innerHTML = `
+    <div class="projects-header container">
+      <div>
+        <div class="section-eyebrow will-animate">
+          <span class="label">Projets</span>
+        </div>
+        <h2 class="projects-title will-animate">
+          Réali<br/>
+          <span>sations</span>
+        </h2>
+      </div>
+      <div class="projects-count will-animate">
+        0${PROJECTS_DATA.length} projets
+      </div>
+    </div>
+
+    <div class="projects-scroll-wrapper" id="projects-scroll-wrapper">
+      <div class="projects-track-outer" id="projects-track-outer">
+        <div class="projects-track" id="projects-track">
+
+          ${PROJECTS_DATA.map((p, i) => `
+            <article class="project-card" data-project="${i}">
+              <div class="project-bg">
+                <div style="
+                  width: 100%; height: 100%;
+                  background: ${p.bg};
+                  display: flex; align-items: center; justify-content: center;
+                ">
+                  <div style="
+                    font-family: var(--font-display);
+                    font-size: 160px;
+                    color: rgba(255,255,255,0.03);
+                    user-select: none;
+                    letter-spacing: -0.05em;
+                  ">${p.name}</div>
+                </div>
+              </div>
+              <div class="project-overlay"></div>
+
+              <div class="project-number" aria-hidden="true">0${i + 1}</div>
+
+              <div class="project-content">
+                <div class="project-category">${p.category}</div>
+                <h3 class="project-name" style="--accent: ${p.color}">${p.name}</h3>
+                <p class="project-desc">${p.desc}</p>
+                <div class="project-footer">
+                  <span class="project-year">${p.year}</span>
+                  <a href="${p.link}" class="project-arrow" aria-label="Voir ${p.name}">→</a>
+                </div>
+              </div>
+            </article>
+          `).join('')}
+
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   2. Scroll horizontal pinné
+══════════════════════════════════════════ */
+function initProjectsAnimations() {
+  /* Révélations header */
+  gsap.utils.toArray('#projects .will-animate').forEach((el, i) => {
+    gsap.to(el, {
+      opacity: 1, y: 0, duration: 0.7, delay: i * 0.1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+    });
+  });
+
+  const wrapper = document.getElementById('projects-scroll-wrapper');
+  const track   = document.getElementById('projects-track');
+
+  if (!wrapper || !track) return;
+
+  /* Calcul de la distance à scroller */
+  function getScrollDistance() {
+    return track.scrollWidth - window.innerWidth + parseFloat(getComputedStyle(track).paddingLeft) * 2;
+  }
+
+  let mm = gsap.matchMedia();
+
+  mm.add('(min-width: 768px)', () => {
+    const st = ScrollTrigger.create({
+      trigger: wrapper,
+      start: 'top top',
+      end: () => '+=' + getScrollDistance(),
+      pin: true,
+      scrub: 1.2,
+      anticipatePin: 1,
+      onUpdate: (self) => {
+        gsap.set(track, {
+          x: -self.progress * getScrollDistance(),
+        });
+      },
+    });
+
+    return () => st.kill();
+  });
+
+  /* Mobile : scroll vertical normal */
+  mm.add('(max-width: 767px)', () => {
+    gsap.set(track, { x: 0 });
+  });
+
+  /* Hover sur les cartes */
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      document.body.classList.add('cursor-project');
+    });
+    card.addEventListener('mouseleave', () => {
+      document.body.classList.remove('cursor-project');
+    });
+
+    /* Effet de tilt au mouvement souris */
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const cx   = rect.left + rect.width  / 2;
+      const cy   = rect.top  + rect.height / 2;
+      const rx   = ((e.clientY - cy) / (rect.height / 2)) * 4;
+      const ry   = -((e.clientX - cx) / (rect.width  / 2)) * 4;
+
+      gsap.to(card, {
+        rotateX: rx,
+        rotateY: ry,
+        duration: 0.4,
+        ease: 'power2.out',
+        transformPerspective: 1000,
+      });
+    });
+
+    card.addEventListener('mouseleave', () => {
+      gsap.to(card, {
+        rotateX: 0,
+        rotateY: 0,
+        duration: 0.6,
+        ease: 'elastic.out(1, 0.5)',
+      });
+    });
+  });
+}
+
+window.buildProjectsHTML       = buildProjectsHTML;
+window.initProjectsAnimations  = initProjectsAnimations;
+/**
+ * services.js
+ * — Injection du HTML Services
+ * — Float animations
+ * — SVG path draw au scroll
+ *
+ * Pour modifier UNIQUEMENT les Services : édite ce fichier.
+ */
+
+/* ══════════════════════════════════════════
+   DONNÉES — modifie ici tes services
+══════════════════════════════════════════ */
+const SERVICES_DATA = [
+  {
+    number: '01',
+    name:   'Développement Web Premium',
+    desc:   'Sites et applications Next.js ultra-performants avec animations GSAP, Three.js et expériences immersives sur mesure.',
+    items:  ['Landing pages cinématiques', 'Portfolios immersifs', 'Applications React', 'Intégrations API'],
+    icon:   `<svg viewBox="0 0 48 48"><polyline points="16,18 6,24 16,30"/><polyline points="32,18 42,24 32,30"/><line x1="22" y1="12" x2="26" y2="36"/></svg>`,
+    delay:  '0s',
+    duration: '5s',
+  },
+  {
+    number: '02',
+    name:   'Motion Design & Animation',
+    desc:   'Animations qui racontent une histoire. Du micro-interaction au motion design complet, chaque mouvement est intentionnel.',
+    items:  ['Animations GSAP/Framer', 'Motion design vidéo', 'Transitions cinéma', 'Micro-interactions'],
+    icon:   `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10"/><path d="M24 4 v6 M24 38 v6 M4 24 h6 M38 24 h6"/><path d="M10.1 10.1 l4.2 4.2 M33.7 33.7 l4.2 4.2 M33.7 10.1 l-4.2 4.2 M14.3 33.7 l-4.2 4.2"/></svg>`,
+    delay:  '1s',
+    duration: '6s',
+  },
+  {
+    number: '03',
+    name:   'UI/UX Design',
+    desc:   'Interfaces qui fusionnent beauté et fonctionnalité. Design systems cohérents, prototypes Figma et expériences utilisateur affinées.',
+    items:  ['Design systems', 'Prototypes Figma', 'UX Research', 'Design d\'identité'],
+    icon:   `<svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="24" rx="3"/><path d="M16 38 h16 M24 32 v6"/><circle cx="24" cy="20" r="5"/></svg>`,
+    delay:  '2s',
+    duration: '7s',
+  },
+  {
+    number: '04',
+    name:   'Direction Créative',
+    desc:   'Vision globale de vos projets digitaux. De la stratégie de marque à l\'exécution créative, je guide votre identité vers l\'excellence.',
+    items:  ['Branding & identité', 'Stratégie digitale', 'Art direction', 'Accompagnement'],
+    icon:   `<svg viewBox="0 0 48 48"><path d="M24 4 l5.1 10.5 11.5 1.7-8.3 8.1 2 11.4L24 30l-10.3 5.4 2-11.4L7.4 16.2l11.5-1.7Z"/></svg>`,
+    delay:  '0.5s',
+    duration: '5.5s',
+    wide: true,
+  },
+];
+
+/* ══════════════════════════════════════════
+   1. HTML
+══════════════════════════════════════════ */
+function buildServicesHTML() {
+  const section = document.getElementById('services');
+  section.innerHTML = `
+    <div class="container">
+      <div class="services-inner">
+
+        <div class="services-header">
+          <div class="section-eyebrow will-animate" style="justify-content: center">
+            <span class="label">Services</span>
+          </div>
+          <h2 class="services-title will-animate">Ce que<br/>j'apporte</h2>
+          <p class="services-desc will-animate">
+            Chaque projet est unique. Chaque solution est forgée sur mesure.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          ${SERVICES_DATA.map(s => `
+            <div class="service-card ${s.wide ? 'wide' : ''} will-animate"
+                 style="--float-delay: ${s.delay}; --float-duration: ${s.duration}">
+
+              <div>
+                <div class="service-number">${s.number}</div>
+                <div class="service-icon">${s.icon}</div>
+                <h3 class="service-name">${s.name}</h3>
+                <p class="service-desc">${s.desc}</p>
+              </div>
+
+              <ul class="service-list">
+                ${s.items.map(item => `<li>${item}</li>`).join('')}
+              </ul>
+
+            </div>
+          `).join('')}
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   2. Animations
+══════════════════════════════════════════ */
+function initServicesAnimations() {
+  const cards = document.querySelectorAll('#services .service-card');
+
+  cards.forEach((card, i) => {
+    ScrollTrigger.create({
+      trigger: card,
+      start: 'top 85%',
+      once: true,
+      onEnter: () => {
+        gsap.to(card, {
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          delay: i * 0.1,
+          ease: 'power3.out',
+          onComplete: () => card.classList.add('in-view'),
+        });
+      },
+    });
+  });
+
+  /* Headers */
+  gsap.utils.toArray('#services .will-animate').forEach((el, i) => {
+    if (!el.classList.contains('service-card')) {
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.7, delay: i * 0.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
+      });
+    }
+  });
+}
+
+window.buildServicesHTML       = buildServicesHTML;
+window.initServicesAnimations  = initServicesAnimations;
+/**
+ * contact.js
+ * — Injection du HTML Contact
+ * — Canvas particules
+ * — Animations révélation
+ *
+ * Pour modifier UNIQUEMENT le Contact : édite ce fichier.
+ */
+
+/* ══════════════════════════════════════════
+   DONNÉES — modifie ici tes infos
+══════════════════════════════════════════ */
+const CONTACT_DATA = {
+  email: 'hello@theforge.studio',
+  socials: [
+    { label: 'GitHub',    icon: '⌨',  href: '#' },
+    { label: 'LinkedIn',  icon: '💼', href: '#' },
+    { label: 'Dribbble',  icon: '🎯', href: '#' },
+    { label: 'Twitter',   icon: '✦',  href: '#' },
+    { label: 'Instagram', icon: '◈',  href: '#' },
+  ],
+};
+
+/* ══════════════════════════════════════════
+   1. HTML
+══════════════════════════════════════════ */
+function buildContactHTML() {
+  const section = document.getElementById('contact');
+  section.innerHTML = `
+    <canvas id="contact-canvas"></canvas>
+
+    <div class="container">
+      <div class="contact-inner">
+
+        <div class="contact-eyebrow">
+          <div class="section-eyebrow" style="margin-bottom:0">
+            <span class="label">Contact</span>
+          </div>
+        </div>
+
+        <h2 class="contact-title">
+          <span class="line"><span>Travaillons</span></span>
+          <span class="line"><span class="gradient-text">Ensemble</span></span>
+        </h2>
+
+        <a href="mailto:${CONTACT_DATA.email}" class="contact-email">
+          ${CONTACT_DATA.email}
+        </a>
+
+        <div class="contact-socials">
+          ${CONTACT_DATA.socials.map(s => `
+            <a href="${s.href}" class="contact-social" target="_blank" rel="noopener" aria-label="${s.label}">
+              <div class="contact-social-icon">${s.icon}</div>
+              <span class="contact-social-label">${s.label}</span>
+            </a>
+          `).join('')}
+        </div>
+
+        <div class="contact-footer">
+          <p class="contact-footer-copy">
+            © 2024 <span>The Forge Studio</span> — Tous droits réservés
+          </p>
+          <a href="#hero" class="contact-footer-back">
+            Retour en haut
+          </a>
+        </div>
+
+      </div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════
+   2. Canvas Three.js — particules orbite
+══════════════════════════════════════════ */
+function initContactCanvas() {
+  const canvas = document.getElementById('contact-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+  const w = canvas.parentElement.offsetWidth;
+  const h = canvas.parentElement.offsetHeight;
+  renderer.setSize(w, h);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, w / h, 0.1, 100);
+  camera.position.z = 10;
+
+  /* Anneaux de particules en orbite */
+  const rings = [
+    { radius: 5,   count: 120, speed: 0.002, y:  0   },
+    { radius: 3.5, count: 80,  speed: -0.003, y:  1.5 },
+    { radius: 7,   count: 160, speed: 0.0015, y: -1   },
+  ];
+
+  const ringGroups = rings.map(ring => {
+    const geo = new THREE.BufferGeometry();
+    const pos = new Float32Array(ring.count * 3);
+
+    for (let i = 0; i < ring.count; i++) {
+      const angle = (i / ring.count) * Math.PI * 2;
+      const spread = (Math.random() - 0.5) * 0.3;
+      pos[i * 3]     = Math.cos(angle) * (ring.radius + spread);
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 0.4 + ring.y;
+      pos[i * 3 + 2] = Math.sin(angle) * (ring.radius + spread);
+    }
+
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+
+    const mat = new THREE.PointsMaterial({
+      color: 0x9D4DFF,
+      size: 0.05,
+      transparent: true,
+      opacity: 0.5,
+      sizeAttenuation: true,
+    });
+
+    const points = new THREE.Points(geo, mat);
+    scene.add(points);
+    return { points, speed: ring.speed };
+  });
+
+  /* Resize */
+  window.addEventListener('resize', () => {
+    const nw = canvas.parentElement.offsetWidth;
+    const nh = canvas.parentElement.offsetHeight;
+    renderer.setSize(nw, nh);
+    camera.aspect = nw / nh;
+    camera.updateProjectionMatrix();
+  });
+
+  /* Loop */
+  function animate() {
+    requestAnimationFrame(animate);
+    ringGroups.forEach(r => {
+      r.points.rotation.y += r.speed;
+    });
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+/* ══════════════════════════════════════════
+   3. Animations scroll
+══════════════════════════════════════════ */
+function initContactAnimations() {
+  /* Titre ligne par ligne */
+  gsap.utils.toArray('#contact .contact-title .line span').forEach((el, i) => {
+    gsap.to(el, {
+      y: 0,
+      duration: 1,
+      delay: i * 0.15,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: '#contact .contact-title',
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      },
+    });
+  });
+
+  /* Email */
+  gsap.from('#contact .contact-email', {
+    opacity: 0,
+    y: 20,
+    duration: 0.8,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#contact .contact-email',
+      start: 'top 88%',
+      toggleActions: 'play none none none',
+    },
+  });
+
+  /* Icônes sociales en cascade */
+  gsap.to('#contact .contact-social', {
+    opacity: 1,
+    y: 0,
+    duration: 0.5,
+    stagger: 0.08,
+    ease: 'power3.out',
+    scrollTrigger: {
+      trigger: '#contact .contact-socials',
+      start: 'top 88%',
+      toggleActions: 'play none none none',
+    },
+  });
+
+  /* Scroll vers haut au clic */
+  document.querySelector('.contact-footer-back')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+window.buildContactHTML       = buildContactHTML;
+window.initContactCanvas      = initContactCanvas;
+window.initContactAnimations  = initContactAnimations;
+/* ═══════ COMPONENTS ═══════ */
+/**
+ * loader.js
+ * — Animation d'intro (éclairs + barre + pourcentage)
+ * — Déclenche animateHeroIn() quand terminé
+ *
+ * Pour modifier l'animation d'intro : édite ce fichier.
+ */
+
+function initLoader() {
+  const loader  = document.getElementById('loader');
+  const percent = loader.querySelector('.loader-percent');
+
+  /* Éclairs */
+  const lightning = document.createElement('div');
+  lightning.className = 'loader-lightning';
+  loader.appendChild(lightning);
+
+  const numLightnings = 6;
+  for (let i = 0; i < numLightnings; i++) {
+    const span = document.createElement('span');
+    span.style.left = `${10 + i * (80 / numLightnings)}%`;
+    span.style.animationDelay = `${i * 0.12}s`;
+    span.style.opacity = String(0.3 + Math.random() * 0.4);
+    lightning.appendChild(span);
+  }
+
+  /* Compteur de pourcentage */
+  let count = 0;
+  const interval = setInterval(() => {
+    count += Math.floor(Math.random() * 12) + 4;
+    if (count >= 100) {
+      count = 100;
+      clearInterval(interval);
+    }
+    percent.textContent = count + '%';
+  }, 80);
+
+  /* Timeline de sortie */
+  const tl = gsap.timeline({ delay: 1.8 });
+
+  tl
+    /* Fondu out du contenu loader */
+    .to(loader.querySelector('.loader-text'), {
+      opacity: 0,
+      y: -16,
+      duration: 0.4,
+      ease: 'power2.in',
+    })
+    /* Slide up du loader */
+    .to(loader, {
+      yPercent: -100,
+      duration: 0.9,
+      ease: 'power4.inOut',
+      onComplete: () => {
+        loader.style.display = 'none';
+        /* Déclencher l'animation du hero */
+        if (typeof animateHeroIn === 'function') animateHeroIn();
+        /* Démarrer le scroll */
+        document.body.style.overflow = '';
+      },
+    });
+
+  /* Bloquer le scroll pendant le loader */
+  document.body.style.overflow = 'hidden';
+}
+
+window.initLoader = initLoader;
+/**
+ * navbar.js
+ * — Apparition au scroll
+ * — Fond flouté quand on scroll
+ * — Lien actif selon la section visible
+ * — CSS de la navbar
+ *
+ * Pour modifier la navbar : édite ce fichier + css/global.css (section #navbar).
+ */
+
+/* ── CSS injecté dynamiquement ── */
+const navbarCSS = `
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-nav);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--gutter);
+  transition: background var(--dur-mid), backdrop-filter var(--dur-mid), border-color var(--dur-mid);
+  border-bottom: 1px solid transparent;
+  transform: translateY(-100%);
+}
+
+#navbar.visible {
+  transform: translateY(0);
+}
+
+#navbar.scrolled {
+  background: rgba(5, 5, 7, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: var(--black-border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  transition: color var(--dur-fast);
+}
+
+.nav-logo span {
+  color: var(--violet-glow);
+}
+
+.nav-logo:hover {
+  color: var(--violet-light);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+  transition: color var(--dur-fast);
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--violet-glow);
+  transition: width var(--dur-mid) var(--ease-out);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--white);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--violet-light);
+  border: 1px solid var(--violet-dim);
+  border-radius: var(--radius-full);
+  padding: 8px 20px;
+  transition: all var(--dur-mid) var(--ease-out);
+}
+
+.nav-cta:hover {
+  background: var(--violet-primary);
+  border-color: var(--violet-primary);
+  color: var(--white);
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+}
+`;
+
+function initNavbar() {
+  /* Injection CSS */
+  const style = document.createElement('style');
+  style.textContent = navbarCSS;
+  document.head.appendChild(style);
+
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  /* Apparition navbar après loader */
+  setTimeout(() => {
+    navbar.classList.add('visible');
+  }, 2800);
+
+  /* Fond flouté au scroll */
+  ScrollTrigger.create({
+    start: 'top -80px',
+    onUpdate: (self) => {
+      navbar.classList.toggle('scrolled', self.scroll() > 80);
+    },
+  });
+
+  /* Section active */
+  const sections = ['hero', 'about', 'skills', 'experience', 'projects', 'services', 'contact'];
+  const links    = navbar.querySelectorAll('.nav-links a');
+
+  sections.forEach(id => {
+    ScrollTrigger.create({
+      trigger: `#${id}`,
+      start: 'top 60%',
+      end: 'bottom 60%',
+      onEnter:      () => setActive(id),
+      onEnterBack:  () => setActive(id),
+    });
+  });
+
+  function setActive(id) {
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+  }
+
+  /* Navigation smooth au clic */
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        const top = target.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+}
+
+window.initNavbar = initNavbar;
+/**
+ * main.js
+ * Chef d'orchestre du portfolio.
+ * Initialise tout dans le bon ordre.
+ *
+ * ══════════════════════════════════════════
+ * ORDRE D'INITIALISATION :
+ *  1. GSAP plugins
+ *  2. Build HTML de chaque section
+ *  3. Utils (cursor, magnetic, noise)
+ *  4. Canvases Three.js
+ *  5. Animations GSAP de chaque section
+ *  6. Navbar
+ *  7. Loader (en dernier — déclenche le reveal)
+ * ══════════════════════════════════════════
+ */
+
+(function () {
+  'use strict';
+
+  /* ── 1. GSAP Plugins ─────────────────── */
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+  ScrollTrigger.defaults({
+    markers: false, /* Passe à true pour débugger */
+  });
+
+  /* ── 2. Build HTML de toutes les sections ─ */
+  buildHeroHTML();
+  buildAboutHTML();
+  buildSkillsHTML();
+  buildExperienceHTML();
+  buildProjectsHTML();
+  buildServicesHTML();
+  buildContactHTML();
+
+  /* ── 3. Utils ────────────────────────── */
+  new AppCursor();
+  initMagnetic();
+  initNoise();
+
+  /* ── 4. Canvases Three.js ────────────── */
+  initHeroCanvas();
+  initContactCanvas();
+
+  /* ── 5. Animations GSAP ──────────────── */
+  initAboutAnimations();
+  initSkillsAnimations();
+  initExperienceAnimations();
+  initProjectsAnimations();
+  initServicesAnimations();
+  initContactAnimations();
+
+  /* ── 6. Navbar ───────────────────────── */
+  initNavbar();
+
+  /* ── 7. Loader (en dernier) ──────────── */
+  initLoader();
+
+  /* ── Resize : refresh ScrollTrigger ─── */
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 250);
+  });
+
+  /* ── Smooth scroll sur les ancres ────── */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href   = link.getAttribute('href');
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  /* ── Easter egg : Konami Code ─────────── */
+  const KONAMI = [38,38,40,40,37,39,37,39,66,65];
+  let ki = 0;
+  document.addEventListener('keydown', (e) => {
+    if (e.keyCode === KONAMI[ki]) {
+      ki++;
+      if (ki === KONAMI.length) {
+        ki = 0;
+        triggerEasterEgg();
+      }
+    } else {
+      ki = 0;
+    }
+  });
+
+  function triggerEasterEgg() {
+    const flash = document.createElement('div');
+    Object.assign(flash.style, {
+      position: 'fixed',
+      inset: '0',
+      background: 'radial-gradient(circle at center, rgba(123,47,255,0.4) 0%, transparent 70%)',
+      zIndex: '9998',
+      pointerEvents: 'none',
+    });
+    document.body.appendChild(flash);
+    gsap.to(flash, {
+      opacity: 0,
+      duration: 1.5,
+      ease: 'power2.out',
+      onComplete: () => flash.remove(),
+    });
+
+    /* Message discret en console */
+    console.log(
+      '%c⚡ THE FORGE — Mode Arène activé',
+      'color: #9D4DFF; font-family: monospace; font-size: 16px; font-weight: bold;'
+    );
+  }
+
+})();
+  </script>
+</body>
+</html>
